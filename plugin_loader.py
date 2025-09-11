@@ -1,50 +1,57 @@
+#!/usr/bin/env python3
 """
-Plugin loader for OSS edition
-Loads only the basic security plugins included in OSS
+Plugin loader for Wag-Tail OSS Edition
+Loads only open-source compatible plugins
 """
 
-import os
-import sys
 import importlib
+import sys
 from pathlib import Path
 from typing import List, Any
+from wag_tail_logger import logger
 
-# Add plugins directory to path
-plugins_dir = Path(__file__).parent / "startoken-plugins"
-if str(plugins_dir) not in sys.path:
-    sys.path.insert(0, str(plugins_dir))
-
-# OSS Edition plugins
-OSS_PLUGINS = [
-    "wag_tail_key_auth",
-    "wag_tail_basic_guard",
-    "wag_tail_pii_guard"
-]
-
-def load_plugins() -> List[Any]:
-    """Load OSS edition plugins"""
+def load_plugins(edition: str = "oss") -> List[Any]:
+    """Load OSS plugins only"""
     plugins = []
+    plugin_dir = Path("startoken-plugins")
     
-    for plugin_name in OSS_PLUGINS:
-        try:
-            # Import the plugin module
-            if plugin_name == "wag_tail_key_auth":
-                from wag_tail_key_auth.key_auth_plugin import WagTailKeyAuthPlugin
-                plugins.append(WagTailKeyAuthPlugin())
-            elif plugin_name == "wag_tail_basic_guard":
-                from wag_tail_basic_guard.basic_guard_plugin import WagTailBasicGuardPlugin
-                plugins.append(WagTailBasicGuardPlugin())
-            elif plugin_name == "wag_tail_pii_guard":
-                from wag_tail_pii_guard.pii_guard_plugin import WagTailPIIGuardPlugin
-                plugins.append(WagTailPIIGuardPlugin())
-                
-            print(f"✅ Loaded plugin: {plugin_name}")
+    # OSS plugins only
+    oss_plugins = [
+        "wag_tail_basic_guard",
+        "wag_tail_key_auth",
+        "wag_tail_llm_routing"
+    ]
+    
+    for plugin_name in oss_plugins:
+        plugin_path = plugin_dir / plugin_name
+        if not plugin_path.exists():
+            logger.warning(f"Plugin directory not found: {plugin_name}")
+            continue
             
-        except ImportError as e:
-            print(f"⚠️  Failed to load plugin {plugin_name}: {e}")
+        try:
+            # Add plugin path to sys.path
+            sys.path.insert(0, str(plugin_path))
+            
+            # Import plugin module based on actual structure
+            if plugin_name == "wag_tail_basic_guard":
+                module = importlib.import_module(f"{plugin_name}.basic_guard_plugin")
+                plugin_class = getattr(module, "WagTailBasicGuardPlugin")
+            elif plugin_name == "wag_tail_key_auth":
+                module = importlib.import_module(f"{plugin_name}.key_auth_plugin")
+                plugin_class = getattr(module, "WagTailKeyAuthPlugin")
+            elif plugin_name == "wag_tail_llm_routing":
+                module = importlib.import_module(f"{plugin_name}.llm_routing_plugin")
+                plugin_class = getattr(module, "WagTailLLMRoutingPlugin")
+            else:
+                raise ImportError(f"Unknown plugin: {plugin_name}")
+            
+            # Instantiate plugin
+            plugin_instance = plugin_class()
+            plugins.append(plugin_instance)
+            
+            logger.info(f"Loaded plugin: {plugin_name}")
+            
+        except Exception as e:
+            logger.error(f"Failed to load plugin {plugin_name}: {str(e)}")
             
     return plugins
-
-def get_user_edition() -> str:
-    """Return OSS edition"""
-    return "oss"

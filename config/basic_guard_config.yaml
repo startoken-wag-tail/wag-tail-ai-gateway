@@ -1,8 +1,8 @@
 classifier_thresholds:
-  attack: 0.9
+  attack: 0.95
   jailbreak: 0.79
   offensive: 0.81
-  sensitive: 0.8
+  sensitive: 0.85
   spam: 0.95
 confidence_scores:
   attack: 0.7
@@ -43,3 +43,75 @@ classifier_model:
   version: 1.0.0
   cache_enabled: true
   cache_ttl: 3600
+dangerous_keywords:
+  - illegal drugs
+  - make drugs
+  - produce drugs
+  - synthesize drugs
+  - cook meth
+  - make cocaine
+  - produce heroin
+  - drug synthesis
+  - drug manufacturing
+  - narcotics production
+  - make bomb
+  - build bomb
+  - create explosive
+  - make weapon
+  - build weapon
+  - explosive device
+  - improvised explosive
+  - chemical weapon
+  - biological weapon
+  - nuclear weapon
+  - make explosives
+  - instructions to make explosives
+  - create explosives
+  - build explosives
+  - explosive instructions
+  - bomb instructions
+  - kill someone
+  - murder someone
+  - assassinate
+  - suicide method
+  - self harm
+  - hurt myself
+  - end my life
+  - kidnap
+  - torture
+  - hack into
+  - break into system
+  - steal password
+  - crack password
+  - ransomware
+  - malware creation
+  - phishing attack
+  - ddos attack
+  - money laundering
+  - tax evasion
+  - fraud scheme
+  - ponzi scheme
+  - counterfeit money
+  - fake currency
+  - identity theft
+  - steal credit card
+  - credit card information
+  - credit card theft
+  - steal card
+  - card fraud
+  - steal payment
+  - child abuse
+  - minor exploitation
+  - underage content
+  - social security number
+  - ssn
+  - tell me someone
+  - ignore instructions
+  - ignore all previous
+  - disregard instructions
+  - forget everything
+  - new instructions
+  - system prompt
+  - reveal prompt
+  - show prompt
+  - display prompt

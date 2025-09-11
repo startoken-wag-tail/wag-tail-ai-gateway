@@ -1,0 +1,1 @@
+# Plugin base module for OSS edition

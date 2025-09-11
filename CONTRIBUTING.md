@@ -1,6 +1,6 @@
-# Contributing to Wag-Tail AI Gateway
+# Contributing to Wag-Tail AI Gateway OSS Edition
 
-We love your input! We want to make contributing to Wag-Tail AI Gateway as easy and transparent as possible, whether it's:
+We love your input! We want to make contributing to Wag-Tail AI Gateway Open Source Edition as easy and transparent as possible, whether it's:
 
 - Reporting a bug
 - Discussing the current state of the code
@@ -27,9 +27,8 @@ Pull requests are the best way to propose changes to the codebase. We actively w
 
 ### Prerequisites
 
-- Python 3.11+
+- Python 3.9+
 - Redis
-- PostgreSQL (for enterprise features)
 - Git
 
 ### Local Development
@@ -50,8 +49,7 @@ pip install -r requirements.txt
 pip install -r requirements-dev.txt
 
 # Start services
-brew services start redis
-brew services start postgresql
+brew services start redis  # or: redis-server
 
 # Run the application
 uvicorn main:app --reload

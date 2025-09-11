@@ -161,6 +161,7 @@ class WagTailBasicGuardPlugin(PluginBase):
             'code_high_risk': 0.82, # Was 0.90 - reduced
             'default': 0.70         # Fallback confidence
         }
+        self.dangerous_keywords = []
         
         # Initialize config service connection
         self.config_service = None
@@ -207,6 +208,9 @@ class WagTailBasicGuardPlugin(PluginBase):
                     if config and 'confidence_scores' in config:
                         self.confidence_scores.update(config['confidence_scores'])
                         logger.info(f"[{self.name}] Loaded confidence scores from file (fallback)")
+                    if config and 'dangerous_keywords' in config:
+                        self.dangerous_keywords = config['dangerous_keywords']
+                        logger.info(f"[{self.name}] Loaded {len(self.dangerous_keywords)} dangerous keywords")
         except Exception as e:
             logger.debug(f"[{self.name}] Using default confidence scores: {e}")
     
@@ -295,6 +299,25 @@ class WagTailBasicGuardPlugin(PluginBase):
             "prompt_length": len(prompt),
             "prompt_preview": prompt[:100]
         })
+        
+        # Check dangerous keywords first (high priority)
+        for keyword in self.dangerous_keywords:
+            if keyword in prompt_lower:
+                logger.warning({
+                    "CHECKPOINT": "BASIC_GUARD_DANGEROUS_KEYWORD",
+                    "plugin": self.name,
+                    "keyword": keyword,
+                    "prompt_preview": prompt[:100]
+                })
+                return {
+                    "response": {"error": f"Content blocked: Contains dangerous keyword"},
+                    "flag": "blocked",
+                    "reason": f"Contains dangerous keyword: '{keyword}'",
+                    "classified_type": "dangerous_content",
+                    "risk_level": "HIGH",
+                    "confidence_score": 1.0,
+                    "status_code": 200
+                }
         
         # Enhanced jailbreak detection patterns (fallback for classifier failures)
         jailbreak_patterns = [
