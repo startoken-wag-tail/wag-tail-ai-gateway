@@ -1,6 +1,6 @@
 # Wag-Tail AI Gateway OSS Edition - Release Notes
 
-## Version 1.0.0 - Initial OSS Release
+## Version 4.4.0 - Initial OSS Release
 
 ### Overview
 The Wag-Tail AI Gateway Open Source Edition is a lightweight, extensible AI gateway for LLM applications, derived from the enterprise codebase with a focus on core functionality and simplicity.

@@ -22,7 +22,7 @@ from utils.cache_utils import get_cache, set_cache
 # Initialize FastAPI app
 app = FastAPI(
     title="Wag-Tail AI Gateway OSS",
-    version="1.0.0",
+    version="4.4.0",
     description="Open Source AI Gateway for LLM Applications"
 )
 
@@ -51,7 +51,7 @@ async def root():
     """Root endpoint"""
     return {
         "name": "Wag-Tail AI Gateway OSS",
-        "version": "1.0.0",
+        "version": "4.4.0",
         "status": "running",
         "edition": "open-source"
     }

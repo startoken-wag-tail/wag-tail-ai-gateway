@@ -1,7 +1,8 @@
-# Wag-Tail AI Gateway - Open Source Edition
+# Wag-Tail AI Gateway - Open Source Edition v4.4.0
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![Version](https://img.shields.io/badge/version-4.4.0-green.svg)](https://github.com/startoken-wag-tail/wag-tail-ai-gateway/releases)
 
 A lightweight, extensible AI Gateway for LLM applications.
 
@@ -26,8 +27,8 @@ A lightweight, extensible AI Gateway for LLM applications.
 
 ```bash
 # Clone the repository
-git clone https://github.com/startoken/wag-tail-oss.git
-cd wag-tail-oss
+git clone https://github.com/startoken-wag-tail/wag-tail-ai-gateway.git
+cd wag-tail-ai-gateway
 
 # Install dependencies
 pip install -r requirements.txt
@@ -110,5 +111,5 @@ Consider the [Enterprise Edition](https://startoken.com/wag-tail-enterprise).
 ## Support
 
 - Documentation: [https://docs.wag-tail.io](https://docs.wag-tail.io)
-- Issues: [GitHub Issues](https://github.com/startoken/wag-tail-oss/issues)
+- Issues: [GitHub Issues](https://github.com/startoken-wag-tail/wag-tail-ai-gateway/issues)
 - Community: [Discord](https://discord.gg/wag-tail)
